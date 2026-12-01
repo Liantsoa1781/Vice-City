@@ -1,0 +1,16 @@
+:root {
+    --couleur-primaire: #2563eb;
+    --couleur-primaire-hover: #1d4ed8;
+
+    --couleur-fond: #f8fafc;
+    --couleur-surface: #ffffff;
+
+    --couleur-texte: #172033;
+    --couleur-texte-secondaire: #64748b;
+
+    --couleur-footer: #0f172a;
+
+    --rayon: 10px;
+
+    --margin-bottom: 20px;
+}

@@ -1,0 +1,175 @@
+/* =====================
+   BASE
+   ===================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =====================
+   HEADER
+   ===================== */
+
+.header {
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid #ddd;
+}
+
+.en-tete {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.menu-button {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.navigation {
+    display: none;
+}
+
+.navigation.ouvert {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =====================
+   CONTENU
+   ===================== */
+
+main {
+    min-height: 80vh;
+}
+
+.contenu {
+    max-width: 800px;
+    margin: auto;
+    padding: 80px 20px;
+
+    text-align: center;
+}
+
+.surtitle {
+    margin-bottom: var(--margin-bottom);
+    color: var(--couleur-primaire);
+    font-weight: bold;
+}
+
+h2 {
+    margin-bottom: var(--margin-bottom);
+    font-size: 25px;
+}
+
+h2 span {
+    display: block;
+}
+
+.description {
+    margin-bottom: var(--margin-bottom);
+    color: var(--couleur-texte-secondaire);
+}
+
+
+/* =====================
+   BOUTONS
+   ===================== */
+
+.choix {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bouton {
+    padding: 14px 20px;
+    border-radius: var(--rayon);
+
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* Bouton Signaler */
+
+.bouton-signaler {
+    background-color: var(--couleur-primaire);
+    color: white;
+}
+
+.bouton-signaler:hover {
+    background-color: var(--couleur-primaire-hover);
+}
+
+
+/* Bouton Suivre */
+
+.bouton-suivre {
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+
+/* =====================
+   FOOTER
+   ===================== */
+
+.footer {
+    padding: 20px;
+    background-color: var(--couleur-footer);
+    color: white;
+    text-align: center;
+}
+
+
+/* =====================
+   DESKTOP
+   ===================== */
+
+@media (min-width: 768px) {
+
+    .menu-button {
+        display: none;
+    }
+
+    .navigation {
+        display: flex;
+        gap: 20px;
+    }
+
+    .navigation a:hover {
+        color: var(--couleur-primaire);
+    }
+
+    .choix {
+        flex-direction: row;
+        justify-content: center;
+    }
+}

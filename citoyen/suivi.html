@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Suivre un signalement - Vice City RepORT</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/suivi.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="en-tete">
+
+            <a href="accueil.html" class="logo">
+                🏙️
+                <span>Vice City RepORT</span>
+            </a>
+
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="accueil.html">Accueil</a>
+                <a href="signalement.html">Signaler</a>
+                <a href="suivi.html">Suivre</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <div class="contenu">
+
+            <p class="surtitle">
+                Suivi
+            </p>
+
+            <h1>
+                Suivre un signalement
+            </h1>
+
+            <p class="description">
+                Entrez votre code de suivi pour connaître
+                l'état de votre signalement.
+            </p>
+
+
+            <form class="formulaire">
+
+                <div class="champ">
+
+                    <label for="code-suivi">
+                        Code de suivi
+                    </label>
+
+                    <input
+                        type="text"
+                        id="code-suivi"
+                        name="code-suivi"
+                        placeholder="Exemple : VC-2026-00125"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="bouton-rechercher"
+                >
+                    Rechercher
+                </button>
+
+            </form>
+
+            <!-- Zone qui affichera le signalement trouvé -->
+            <div id="resultat-signalement"></div>
+
+            <div class="information">
+
+                <p>
+                    Vous avez reçu votre code de suivi
+                    lors de la création de votre signalement.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="pieds">
+
+            <p>
+                © 2026 Vice City RepORT
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/menu.js" type="module"></script>
+    <script src="js/suivi.js" type="module"></script>
+
+</body>
+
+</html>

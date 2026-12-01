@@ -1,0 +1,93 @@
+/* =====================
+   HEADER
+   ===================== */
+
+.header {
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid #ddd;
+}
+
+.en-tete {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.menu-button {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.navigation {
+    display: none;
+}
+
+.navigation.ouvert {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Contenu principal de la page */
+.contenu {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Bloc contenant le code de suivi */
+.confirmation {
+    margin: 30px 0;
+    padding: 25px;
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Code de suivi */
+.confirmation strong {
+    display: block;
+    margin: 15px 0;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+/* Bouton de copie */
+#copier-code {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--rayon);
+    background-color: var(--couleur-primaire);
+    color: white;
+    cursor: pointer;
+}
+
+/* Effet au survol */
+#copier-code:hover {
+    background-color: var(--couleur-primaire-hover);
+}
+
+/* Lien retour */
+.contenu a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--couleur-primaire);
+    text-decoration: none;
+}
+
+.contenu a:hover {
+    text-decoration: underline;
+}

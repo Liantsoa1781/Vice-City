@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Page de Signalement</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/signalement.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="en-tete">
+
+            <a href="accueil.html" class="logo">
+                🏙️
+                <span>Vice City RepORT</span>
+            </a>
+
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="accueil.html">Accueil</a>
+                <a href="signalement.html">Signaler</a>
+                <a href="suivi.html">Suivre</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+         <div class="contenu">
+
+            <p class="surtitle">
+                Nouveau signalement
+            </p>
+
+            <h1>
+                Signaler un problème
+            </h1>
+
+            <p class="description">
+                Décrivez le problème rencontré afin
+                que les services de la ville puissent intervenir.
+            </p>
+
+
+            <form class="formulaire">
+
+                <div class="champ">
+
+                    <label for="categorie">
+                        Catégorie
+                    </label>
+
+                    <select id="categorie" name="categorie" required>
+                        <option value="">Choisissez une catégorie</option>
+                    </select>
+
+                    <p id="erreur-categorie" class="erreur" aria-live="polite"></p>
+                </div>
+
+
+                <div class="champ">
+
+                    <label for="sous-categorie">
+                        Sous-catégorie
+                    </label>
+
+                    <select id="sous-categorie" name="sous-categorie" disabled>
+                        <option value="">Choisissez d'abord une catégorie</option>
+                    </select>
+
+                </div>
+
+
+                <div class="champ">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="6"
+                        maxlength="1000"
+                        placeholder="Décrivez le problème..."
+                        required
+                    ></textarea>
+
+                    <p class="compteur" id="compteur">
+                        0 / 500 caractères
+                    </p>
+
+                    <p
+                        id="erreur-description"
+                        class="erreur"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+
+                <div class="champ">
+
+                    <label for="photo" id="label-photo">Photo</label>
+
+                    <input type="file" id="photo" name="photo" accept="image/*">
+
+                    <p id="erreur-photo" class="erreur" aria-live="polite"></p>
+
+                    <div id="apercu-photo"></div>
+                </div>
+
+
+                <div class="champ">
+
+                    <label for="position">
+                        Position
+                    </label>
+
+                    <button
+                        type="button"
+                        class="bouton-position"
+                    >
+                        📍 Utiliser ma position
+                    </button>
+
+                    <p class="information-position" id="information-position">
+                        Votre position sera utilisée pour localiser le problème.
+                    </p>
+
+                </div>
+
+                <div class="plan" id="plan" tabindex="0">
+                    <img id="plan-image" src="" alt="Plan des quartiers de Vice City">
+
+                    <span
+                        class="marqueur"
+                        id="marqueur"
+                        hidden
+                    >
+                        📍
+                    </span>
+                </div>
+
+                <div class="champ">
+                    <label>
+                        <input type="checkbox" id="danger" name="danger">
+                        Présente un danger
+                    </label>
+
+                    <p id="message-danger" class="information-position"></p>
+                </div>
+
+                <button
+                    type="submit"
+                    class="bouton-envoyer"
+                >
+                    Envoyer le signalement
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="pieds">
+            <p>
+                © 2026 Vice City RepORT
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="js/main.js" type="module"></script>
+
+</body>
+</html>
