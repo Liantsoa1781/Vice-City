@@ -1,0 +1,49 @@
+<div class="connexion-page">
+
+    <div class="connexion-card">
+
+        <h1>Connexion</h1>
+
+        <p>Connectez-vous à votre espace agent.</p>
+
+        <form (ngSubmit)="seConnecter()">
+
+            <div class="champ">
+                <label for="email">Adresse e-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    placeholder="agent@vicecity.fr"
+                    required
+                >
+            </div>
+
+            <div class="champ">
+                <label for="mot-de-passe">Mot de passe</label>
+
+                <input
+                    type="password"
+                    id="mot-de-passe"
+                    name="mot-de-passe"
+                    [(ngModel)]="motDePasse"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Se connecter
+            </button>
+
+            <p class="erreur" aria-live="polite">
+                {{ erreur }}
+            </p>
+
+        </form>
+
+    </div>
+
+</div>

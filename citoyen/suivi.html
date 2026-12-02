@@ -92,8 +92,39 @@
 
             </form>
 
+            <div id="filtres-signalements">
+
+                <div class="champ">
+                    <label for="filtre-categorie">Catégorie</label>
+
+                    <select id="filtre-categorie">
+                        <option value="">Toutes les catégories</option>
+                    </select>
+                </div>
+
+                <button
+                    id="bouton-filtre"
+                    type="button"
+                >
+                    Filtrer
+                </button>
+
+            </div>
+
             <!-- Zone qui affichera le signalement trouvé -->
-            <div id="resultat-signalement"></div>
+            <div id="resultat-signalement">
+    
+            </div>
+
+            <div class="liste-signalements">
+
+                <h2>Les signalements</h2>
+
+                <div id="liste-signalements">
+                    <!-- Les signalements seront ajoutés ici avec JavaScript -->
+                </div>
+
+            </div>
 
             <div class="information">
 
@@ -104,6 +135,10 @@
 
             </div>
 
+            <div id="pagination" aria-label="Pagination">
+                
+            </div>
+            
         </div>
 
     </main>

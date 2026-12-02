@@ -1,0 +1,86 @@
+<h1>Liste des Signalements</h1>
+
+    <button class="retour" type="button" (click)="Quitter()">
+        Quitter
+    </button>
+
+<div class="filtre">
+    <div class="categorie">
+         <select name="categorie" id="categorie" [(ngModel)]="categorieSelectionnee">
+            <option value="">Toutes les catégories</option>
+            @for (categorie of categories(); track categorie.id){
+                <option [value]="categorie">{{ categorie }}</option>
+            }
+        </select>
+    </div>
+   
+    <div class="Statut">
+        <select name="statut" id="statut" [(ngModel)]="statutSelectionne">
+            <option value="">Tout les statuts</option>
+            @for (statut of statuts(); track statut.id){
+                <option [value]="statut">{{ statut }}</option>
+            }
+        </select>
+    </div>
+
+    <div class="recherche">
+        <button (click)="rechercher()">Rechercher</button>
+    </div>
+    
+</div>
+
+
+<div class="tableau">
+    <table>
+        <thead>
+            <tr>
+                <th>Référence</th>
+                <th>Catégorie</th>
+                <th>Sous-catégorie</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (signalement of signalements(); track signalement.id) {
+                <tr>
+                    <td>{{ signalement.reference }}</td>
+                    <td>{{ signalement.categorie }}</td>
+                    <td>{{ signalement.sousCategorie }}</td>
+                    <td>{{ signalement.statut }}</td>
+                    <td>
+                        <button type="button" (click)="voirDetail(signalement.id)">
+                            Détails
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination">
+
+        <button
+            type="button"
+            (click)="pagePrecedente()"
+            [disabled]="pageActuelle === 1">
+            Précédente
+        </button>
+
+        <span>
+            Page {{ pageActuelle }} / {{ totalPages }}
+        </span>
+
+        <button
+            type="button"
+            (click)="pageSuivante()"
+            [disabled]="pageActuelle === totalPages">
+            Suivante
+        </button>
+
+    </div>
+</div>
+
+    
+

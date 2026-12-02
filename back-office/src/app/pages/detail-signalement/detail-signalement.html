@@ -1,0 +1,155 @@
+<div class="detail">
+
+    <button class="retour" type="button" (click)="retourListe()">
+        Retour à la liste
+    </button>
+
+    <h1>Détail du signalement</h1>
+
+    @if (detailsSignal()) {
+
+        <div class="information">
+
+            <p>
+                <strong>Référence :</strong>
+                {{ detailsSignal().reference }}
+            </p>
+
+            <p>
+                <strong>Catégorie :</strong>
+                {{ detailsSignal().categorie }}
+            </p>
+
+            <p>
+                <strong>Sous-catégorie :</strong>
+                {{ detailsSignal().sousCategorie }}
+            </p>
+
+            <p>
+                <strong>Description :</strong>
+                {{ detailsSignal().description }}
+            </p>
+
+            <p>
+                <strong>Statut :</strong>
+                {{ detailsSignal().statut }}
+            </p>
+
+        </div>
+
+    }
+
+    @if (detailsSignal() && detailsSignal().historique) {
+
+        <div class="historique">
+
+            <h2>Historique</h2>
+
+            @for (element of detailsSignal().historique; track $index) {
+
+                <div class="historique-item">
+
+                    <p>
+                        <strong>Statut :</strong>
+                        {{ element.statut }}
+                    </p>
+
+                    <p>
+                        <strong>Date :</strong>
+                        {{ element.date }}
+                    </p>
+
+                    @if (element.motif) {
+                        <p>
+                            <strong>Motif :</strong>
+                            {{ element.motif }}
+                        </p>
+                    }
+
+                    <p>
+                        <strong>Sur place :</strong>
+                        {{ element.surPlace ? 'Oui' : 'Non' }}
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+    @if (detailsSignal()) {
+        <div class="actions">
+
+            <h2>Actions</h2>
+
+            <!--
+                Si le signalement est NOUVEAU,
+                l'agent peut le prendre en charge.
+            -->
+            @if (detailsSignal().statut === 'NOUVEAU') {
+                <button class="btn-prendre" type="button" (click)="prendreEnCharge()">
+                    Prendre en charge
+                </button>
+            }
+
+            <!--
+                Si le signalement est PRIS_EN_CHARGE,
+                l'agent peut le passer à EN_COURS.
+            -->
+            @if (detailsSignal().statut === 'PRIS_EN_CHARGE') {
+                <button class="btn-encours" type="button" (click)="passerEnCours()">
+                    Passer en cours
+                </button>
+            }
+
+            <!--
+                Si le signalement est EN_COURS,
+                l'agent peut le passer à RESOLU.
+            -->
+            @if (detailsSignal().statut === 'EN_COURS') {
+                <button class="btn-resoudre" type="button" (click)="resoudre()">
+                    Résoudre
+                </button>
+            }
+
+            <!--
+                Un signalement encore actif peut être rejeté.
+                On ne propose donc pas le rejet lorsqu'il est déjà RESOLU ou REJETE.
+            -->
+            @if (
+                detailsSignal().statut === 'NOUVEAU' ||
+                detailsSignal().statut === 'PRIS_EN_CHARGE' ||
+                detailsSignal().statut === 'EN_COURS'
+            ) {
+
+                <!-- Champ permettant de saisir le motif du rejet -->
+                <div class="rejet">
+
+                    <label for="motif">Motif du rejet</label>
+
+                    <textarea
+                        id="motif"
+                        name="motif"
+                        [(ngModel)]="motifRejet"
+                        placeholder="Indiquez la raison du rejet">
+                    </textarea>
+
+                    <button
+                        class="btn-rejeter"
+                        type="button"
+                        (click)="rejeter()">
+                        Rejeter
+                    </button>
+
+                </div>
+
+            }
+        </div>
+
+        
+
+    }
+
+</div>

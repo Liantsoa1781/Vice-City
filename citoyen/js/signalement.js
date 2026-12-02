@@ -1,7 +1,10 @@
+import { chargerReferentiel } from "./referentiel.js";
+
 const categorie = document.getElementById("categorie");
 const sousCategorie = document.getElementById("sous-categorie");
 
 const description = document.getElementById("description");
+
 const compteur = document.getElementById("compteur");
 
 const photo = document.getElementById('photo');
@@ -13,10 +16,13 @@ const formulaire = document.querySelector(".formulaire");
 const erreurCategorie = document.getElementById("erreur-categorie");
 const erreurPhoto = document.getElementById("erreur-photo");
 const erreurDescription = document.getElementById("erreur-description");
+const erreurSousCategorie = document.getElementById("erreur-sous-categorie");
+const erreurPosition = document.getElementById("erreur-position");
 
 const boutonPosition = document.querySelector(".bouton-position");
 const informationPosition = document.getElementById("information-position");
 let positionUtilisateur = null;
+let positionChoisie = false;
 
 const plan = document.getElementById("plan");
 const imagePlan = document.getElementById("plan-image");
@@ -32,19 +38,9 @@ let referentiel = null;
 const danger = document.getElementById("danger");
 const messageDanger = document.getElementById("message-danger");
 
-//Fonction pour charger la liste des referentiels
-async function chargerReferentiel() {
-    const reponse = await fetch("http://localhost:3000/api/referentiel");
-
-    if (!reponse.ok) {
-        throw new Error("Impossible de charger le référentiel");
-    }
-
-    referentiel = await reponse.json();
-}
 
 //Fonction pour charger la liste des categories
-function afficherCategories() {
+export function afficherCategories() {
     referentiel.categories.forEach((categorieApi) => {
         const option = document.createElement("option");
 
@@ -246,14 +242,13 @@ function versEcran(point) {
 }
 
 function choisir(pointChoisi) {
-    point = pointChoisi;
+  point = pointChoisi;
+  positionChoisie = true;
 
-    const position = versEcran(point);
-
-    marqueur.style.left = position.left;
-    marqueur.style.top = position.top;
-
-    marqueur.hidden = false;
+  const position = versEcran(point);
+  marqueur.style.left = position.left;
+  marqueur.style.top = position.top;
+  marqueur.hidden = false;
 }
 
 if (plan && imagePlan) {
@@ -272,120 +267,157 @@ if (plan && imagePlan) {
 async function envoyerSignalement(donnees) {
     const reponse = await fetch("http://localhost:3000/api/signalements", {
         method: "POST",
+        //On indique le format des données
         headers: {
-            "Content-Type": "application/json"
+        "Content-Type": "application/json"
         },
+        //Modifies l'objet en json
         body: JSON.stringify(donnees)
     });
 
+    const resultat = await reponse.json();
+
     if (!reponse.ok) {
-        throw new Error("Impossible de créer le signalement");
+        throw {
+        statut: reponse.status,
+        ...resultat
+        };
     }
 
-    return await reponse.json();
+    return resultat;
 }
 
 
 // Validation du formulaire
-if (formulaire && categorie && erreurCategorie) {
+formulaire.addEventListener("submit", (event) => {
 
-    // Détecte l'envoi du formulaire
-    formulaire.addEventListener("submit", (event) => {
+    // Empêche le navigateur d'envoyer le formulaire automatiquement
+    event.preventDefault();
 
-        // Empêche le formulaire de s'envoyer automatiquement
-        event.preventDefault();
+    //  CATÉGORIE
 
-        // Vérifie qu'une catégorie a été choisie
-        if (categorie.value === "") {
-            erreurCategorie.textContent = "Veuillez choisir une catégorie.";
-            categorie.setAttribute("aria-invalid", "true");
+    if (categorie.value === "") {
+        alert("Veuillez choisir une catégorie.");
+        categorie.setAttribute("aria-invalid", "true");
+        return;
+    }
+
+    categorie.setAttribute("aria-invalid", "false");
+
+    //  SOUS-CATÉGORIE
+
+    if (sousCategorie.value === "") {
+        alert("Veuillez choisir une sous-catégorie.");
+        sousCategorie.setAttribute("aria-invalid", "true");
+        return;
+    }
+
+    sousCategorie.setAttribute("aria-invalid", "false");
+
+
+    // DESCRIPTION
+
+    const texteDescription = description.value.trim();
+
+    if (texteDescription === "") {
+        alert("Veuillez décrire le problème.");
+        description.setAttribute("aria-invalid", "true");
+        return;
+    }
+
+    if (texteDescription.length < 20) {
+        alert("La description doit contenir au moins 20 caractères.");
+        description.setAttribute("aria-invalid", "true");
+        return;
+    }
+
+    if (texteDescription.length > 1000) {
+        alert("La description ne peut pas dépasser 1000 caractères.");
+        description.setAttribute("aria-invalid", "true");
+        return;
+    }
+
+    description.setAttribute("aria-invalid", "false");
+
+
+    //  POSITION
+        
+    if (!positionChoisie) {
+        erreurPosition.textContent = "Veuillez choisir une position sur le plan.";
+        alert("Veuillez choisir une position sur le plan.");
+        return;
+    }
+
+    // PHOTO
+
+    const sousCategorieChoisie =
+        recupererSousCategorieChoisie();
+
+    // La photo est obligatoire uniquement
+    // pour certaines sous-catégories
+    if (
+        sousCategorieChoisie &&
+        sousCategorieChoisie.photoObligatoire &&
+        photo.files.length === 0
+    ) {
+        alert("Une photo est obligatoire pour cette sous-catégorie.");
+        return;
+    }
+
+
+    // Si une photo a été choisie,
+    // on vérifie son format et sa taille
+    if (photo.files.length > 0) {
+
+        const fichier = photo.files[0];
+
+        const typesAutorises = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!typesAutorises.includes(fichier.type)) {
+            alert("La photo doit être au format JPEG, PNG ou WebP.");
             return;
         }
 
-        // Supprime l'erreur si une catégorie a bien été choisie
-        erreurCategorie.textContent = "";
-        categorie.setAttribute("aria-invalid", "false");
-
-        // Vérifie que la description n'est pas vide
-        if (description.value.trim() === "") {
-            erreurDescription.textContent = "Veuillez décrire le problème.";
-            description.setAttribute("aria-invalid", "true");
+        if (fichier.size > 2097152) {
+            alert("La photo ne doit pas dépasser 2 Mo.");
             return;
         }
+    }
+    
+    // TOUT EST VALIDE
 
-        // Supprime l'erreur si la description est renseignée
-        erreurDescription.textContent = "";
-        description.setAttribute("aria-invalid", "false");
-
-        // Récupère les informations de la sous-catégorie choisie
-        const sousCategorieChoisie = recupererSousCategorieChoisie();
-
-        // Vérifie si une photo est obligatoire pour cette sous-catégorie
-        if (
-            sousCategorieChoisie &&
-            sousCategorieChoisie.photoObligatoire &&
-            photo.files.length === 0
-        ) {
-            alert("Une photo est obligatoire pour cette sous-catégorie.");
-            return;
-        }
-
-        // Vérifie le type et la taille de la photo
-        if (photo.files.length > 0) {
-
-            const fichier = photo.files[0];
-
-            // Vérifie que le format est accepté
-            const typesAutorises = [
-                "image/jpeg",
-                "image/png",
-                "image/webp"
-            ];
-
-            if (!typesAutorises.includes(fichier.type)) {
-                erreurPhoto.textContent =
-                    "La photo doit être au format JPEG, PNG ou WebP.";
-                return;
-            }
-
-            // Vérifie que la photo ne dépasse pas 2 Mo
-            if (fichier.size > 2097152) {
-                erreurPhoto.textContent =
-                    "La photo ne doit pas dépasser 2 Mo.";
-                return;
-            }
-
-            // Supprime le message d'erreur si la photo est valide
-            erreurPhoto.textContent = "";
-        }
+    const donnees = {
+        categorie: categorie.value,
+        sousCategorie: sousCategorie.value,
+        description: texteDescription,
+        x: point.x,
+        y: point.y,
+        danger: danger.checked
+    };
 
 
-        // Prépare les données du signalement à envoyer à l'API
-        const donnees = {
-            categorie: categorie.value,
-            sousCategorie: sousCategorie.value,
-            description: description.value.trim(),
-            x: point.x,
-            y: point.y,
-            danger: danger.checked
-        };
+    // Envoie le signalement à l'API
+    envoyerSignalement(donnees)
+        .then((resultat) => {
 
-        // Envoie les données à l'API
-        envoyerSignalement(donnees)
-            .then((resultat) => {
-                console.log("Signalement créé :", resultat);
+            console.log("Signalement créé :", resultat);
 
-                // Récupère le code de suivi retourné par l'API
-                const codeSuivi = resultat.codeSuivi;
+            const codeSuivi = resultat.codeSuivi;
 
-                // Enregistre le code dans le navigateur
-                localStorage.setItem("codeSuivi", codeSuivi);
+            localStorage.setItem("codeSuivi", codeSuivi);
 
-                // Redirige vers la page de confirmation
-                window.location.href = "confirmation.html";
-            })
-            .catch((erreur) => {
-                console.error(erreur);
-            });
-    });
-}
+            window.location.href = "confirmation.html";
+        })
+        .catch((erreur) => {
+
+            console.error(erreur);
+
+            alert(
+                "Une erreur est survenue lors de la création du signalement."
+            );
+        });
+});
